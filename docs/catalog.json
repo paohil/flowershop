@@ -1,0 +1,69 @@
+{
+  "occasions": {
+    "valentines": "Valentine's Day",
+    "anniversary": "Anniversary",
+    "birthday": "Birthday",
+    "just-because": "Just Because",
+    "thank-you": "Thank You",
+    "get-well": "Get Well Soon",
+    "sorry": "I'm Sorry"
+  },
+  "flowers": [
+    {
+      "id": "red-roses",
+      "name": "Classic Red Roses",
+      "meaning": "Deep, true love",
+      "blurb": "A dozen velvety red roses — the timeless way to say \"I love you.\"",
+      "image": "flowers/red-roses.svg"
+    },
+    {
+      "id": "pink-peonies",
+      "name": "Blush Peonies",
+      "meaning": "Romance & a happy life together",
+      "blurb": "Lush, ruffled peonies in soft blush pink. Pure romance.",
+      "image": "flowers/pink-peonies.svg"
+    },
+    {
+      "id": "sunflowers",
+      "name": "Sunny Sunflowers",
+      "meaning": "Adoration & happiness",
+      "blurb": "Big golden blooms for the person who lights up your days.",
+      "image": "flowers/sunflowers.svg"
+    },
+    {
+      "id": "spring-tulips",
+      "name": "Spring Tulips",
+      "meaning": "Perfect love",
+      "blurb": "A cheerful mix of pink, coral and purple tulips.",
+      "image": "flowers/spring-tulips.svg"
+    },
+    {
+      "id": "white-daisies",
+      "name": "Fresh Daisies",
+      "meaning": "Innocence & loyal love",
+      "blurb": "Simple, sweet and bright — perfect for \"just because.\"",
+      "image": "flowers/white-daisies.svg"
+    },
+    {
+      "id": "lavender",
+      "name": "Lavender Dreams",
+      "meaning": "Devotion & calm",
+      "blurb": "Fragrant lavender bundled with soft lilac roses.",
+      "image": "flowers/lavender.svg"
+    },
+    {
+      "id": "stargazer-lilies",
+      "name": "Stargazer Lilies",
+      "meaning": "Ambition & passion",
+      "blurb": "Dramatic pink lilies with freckled petals that steal the show.",
+      "image": "flowers/stargazer-lilies.svg"
+    },
+    {
+      "id": "wildflowers",
+      "name": "Wildflower Mix",
+      "meaning": "Free spirit & joy",
+      "blurb": "A hand-picked meadow of daisies, tulips, lavender and roses.",
+      "image": "flowers/wildflowers.svg"
+    }
+  ]
+}

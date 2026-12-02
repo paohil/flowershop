@@ -6,7 +6,8 @@
   "scripts": {
     "start": "node server.js",
     "dev": "node --watch server.js",
-    "build:images": "node scripts/build-images.js"
+    "build:images": "node scripts/build-images.js",
+    "build:pages": "node scripts/build-pages.js"
   },
   "author": "",
   "license": "ISC",

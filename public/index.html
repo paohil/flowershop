@@ -9,11 +9,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header class="topbar">
-    <a href="/" class="logo">💐 Bloomletter</a>
+    <a href="./" class="logo">💐 Bloomletter</a>
   </header>
 
   <main>
@@ -64,10 +64,10 @@
             <fieldset>
               <legend>From</legend>
               <label>Your name<input name="senderName" autocomplete="name" maxlength="80" placeholder="e.g. Alex" required></label>
-              <label>Your email <i>(optional — so they can reply)</i><input name="senderEmail" type="email" autocomplete="email" maxlength="200" placeholder="you@example.com"></label>
+              <label id="sender-email-field">Your email <i>(optional — so they can reply)</i><input name="senderEmail" type="email" autocomplete="email" maxlength="200" placeholder="you@example.com"></label>
             </fieldset>
 
-            <fieldset class="delivery">
+            <fieldset class="delivery" id="delivery">
               <legend>Delivery</legend>
               <label class="radio"><input type="radio" name="when" value="now" checked> Send right away</label>
               <label class="radio"><input type="radio" name="when" value="later"> Schedule it</label>
@@ -110,12 +110,18 @@
           <a id="done-letter" class="btn btn-primary" target="_blank">See their bouquet</a>
           <a id="done-preview" class="btn btn-ghost" target="_blank" hidden>View the email (dev mode)</a>
         </div>
+        <div class="share" id="share" hidden>
+          <a id="share-mail" class="btn btn-primary">✉️ Send with my email app</a>
+          <a id="share-gmail" class="btn btn-ghost" target="_blank" rel="noopener">Send with Gmail</a>
+          <button type="button" id="share-copy" class="btn btn-ghost">🔗 Copy link</button>
+          <a id="share-open" class="link-btn" target="_blank">Preview what they'll see →</a>
+        </div>
         <button type="button" class="link-btn" id="again">Send another bouquet</button>
       </div>
     </section>
   </main>
 
   <footer class="footer">Made with love · Bloomletter</footer>
-  <script src="/app.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>

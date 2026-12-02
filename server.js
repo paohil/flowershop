@@ -9,15 +9,7 @@ const mailer = require('./lib/mailer');
 const PORT = process.env.PORT || 3000;
 const APP_URL = (process.env.APP_URL || `http://localhost:${PORT}`).replace(/\/$/, '');
 
-const OCCASIONS = {
-  valentines: "Valentine's Day",
-  anniversary: 'Anniversary',
-  birthday: 'Birthday',
-  'just-because': 'Just Because',
-  'thank-you': 'Thank You',
-  'get-well': 'Get Well Soon',
-  sorry: "I'm Sorry",
-};
+const OCCASIONS = require('./lib/occasions');
 
 const app = express();
 app.use(express.json({ limit: '50kb' }));
@@ -36,11 +28,11 @@ function rateLimited(ip) {
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const clean = (v, max) => String(v ?? '').trim().slice(0, max);
 
-app.get('/api/catalog', (req, res) => {
+app.get(['/api/catalog', '/catalog.json'], (req, res) => {
   res.json({
     occasions: OCCASIONS,
     flowers: CATALOG.map(({ id, name, meaning, blurb }) => ({
-      id, name, meaning, blurb, image: `/flowers/${id}.svg`,
+      id, name, meaning, blurb, image: `flowers/${id}.svg`,
     })),
   });
 });
@@ -95,7 +87,7 @@ app.post('/api/orders', async (req, res) => {
     id: order.id,
     status: order.status,
     sendAt: order.sendAt,
-    letterUrl: `${APP_URL}/letter/${order.id}`,
+    letterUrl: `${APP_URL}/letter.html?id=${order.id}`,
     previewUrl: mailer.isDevMode() ? `${APP_URL}/outbox/${order.id}` : null,
   });
 });
@@ -111,12 +103,12 @@ app.get('/api/letters/:id', (req, res) => {
     recipientName: o.recipientName,
     senderName: o.senderName,
     letter: o.letter,
-    flower: { name: flower.name, meaning: flower.meaning, image: `/flowers/${flower.id}.svg` },
+    flower: { name: flower.name, meaning: flower.meaning, image: `flowers/${flower.id}.svg` },
     sentAt: o.sentAt,
   });
 });
 
-app.get('/letter/:id', (req, res) => res.sendFile(path.join(__dirname, 'public', 'letter.html')));
+app.get('/letter/:id', (req, res) => res.redirect(`/letter.html?id=${encodeURIComponent(req.params.id)}`));
 
 // Dev mode: view emails that would have been sent
 app.get('/outbox/:id', (req, res) => {
@@ -132,7 +124,7 @@ async function deliver(order) {
     order,
     flower,
     occasion: OCCASIONS[order.occasion],
-    letterUrl: `${APP_URL}/letter/${order.id}`,
+    letterUrl: `${APP_URL}/letter.html?id=${order.id}`,
     appUrl: APP_URL,
   });
   store.update(order.id, { status: 'sent', sentAt: new Date().toISOString() });

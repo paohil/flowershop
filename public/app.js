@@ -1,4 +1,6 @@
 const state = { step: 1, occasion: null, flowerId: null, catalog: null };
+// Set by scripts/build-pages.js for the GitHub Pages (no server) version.
+const STATIC = !!window.BLOOM_STATIC;
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -38,7 +40,7 @@ const INSPIRATION = {
 
 // ---------- render ----------
 async function init() {
-  const res = await fetch('/api/catalog');
+  const res = await fetch(STATIC ? 'catalog.json' : 'api/catalog');
   state.catalog = await res.json();
 
   $('#occasions').innerHTML = Object.entries(state.catalog.occasions).map(([id, label]) => `
@@ -74,7 +76,13 @@ async function init() {
     sendAt.hidden = form.when.value !== 'later';
   }));
 
+  if (STATIC) {
+    $('#sender-email-field').hidden = true;
+    $('#delivery').hidden = true;
+  }
+
   form.addEventListener('input', updatePreview);
+  $('#share-copy').addEventListener('click', copyLink);
   $('#inspire').addEventListener('click', inspire);
   $('#next').addEventListener('click', next);
   $('#back').addEventListener('click', () => go(state.step - 1));
@@ -173,6 +181,7 @@ function renderReview() {
 }
 
 async function send() {
+  if (STATIC) return sendStatic();
   const btn = $('#next');
   btn.disabled = true;
   btn.textContent = 'Sending…';
@@ -189,7 +198,7 @@ async function send() {
     sendAt: later ? new Date(form.sendAt.value).toISOString() : null,
   };
   try {
-    const res = await fetch('/api/orders', {
+    const res = await fetch('api/orders', {
       method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body),
     });
     const data = await res.json();
@@ -219,6 +228,58 @@ function showDone(data, body) {
   preview.hidden = !data.previewUrl;
   if (data.previewUrl) preview.href = data.previewUrl;
   window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ---------- static mode: the letter lives in the link ----------
+async function pack(obj) {
+  let bytes = new TextEncoder().encode(JSON.stringify(obj));
+  let prefix = 'p';
+  if (window.CompressionStream) {
+    const stream = new Blob([bytes]).stream().pipeThrough(new CompressionStream('deflate-raw'));
+    bytes = new Uint8Array(await new Response(stream).arrayBuffer());
+    prefix = 'z';
+  }
+  let bin = '';
+  bytes.forEach((b) => { bin += String.fromCharCode(b); });
+  return prefix + btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+
+async function sendStatic() {
+  const f = flower();
+  const to = form.recipientName.value.trim();
+  const from = form.senderName.value.trim();
+  const packed = await pack({
+    o: state.occasion, f: state.flowerId, t: to, s: from, l: form.letter.value.trim(),
+  });
+  const link = new URL(`letter.html#${packed}`, location.href).href;
+  const subject = `💐 ${from} sent you flowers`;
+  const body = `Dear ${to},\n\nI sent you a bouquet of ${f.name} and a little love letter 💌\n\nOpen it here:\n${link}\n\n— ${from}`;
+  const email = form.recipientEmail.value.trim();
+
+  state.link = link;
+  $('#share-mail').href = `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  $('#share-gmail').href = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  $('#share-open').href = link;
+
+  $('#builder').hidden = true;
+  $('.hero').hidden = true;
+  $('#done').hidden = false;
+  $('.done-actions').hidden = true;
+  $('#share').hidden = false;
+  $('#done-title').textContent = 'Your bouquet is ready!';
+  $('#done-text').textContent = `Send it to ${to} by email, or copy the link and send it however you like.`;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+async function copyLink() {
+  const btn = $('#share-copy');
+  try {
+    await navigator.clipboard.writeText(state.link);
+    btn.textContent = '✓ Link copied';
+  } catch {
+    prompt('Copy this link:', state.link);
+  }
+  setTimeout(() => { btn.textContent = '🔗 Copy link'; }, 2000);
 }
 
 function reset() {

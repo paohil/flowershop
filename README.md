@@ -11,7 +11,26 @@ Send someone a bouquet and a love letter by email, for Valentine's Day, an anniv
 
 The recipient gets an email with the bouquet, the letter, and an **"Open your bouquet"** button. The button opens a page with an animated envelope, the bouquet, the handwritten-style letter, and falling petals.
 
-## Run it
+## Two ways to run it
+
+| | GitHub Pages version (`docs/`) | Server version (`server.js`) |
+|---|---|---|
+| Hosting | Free, static, nothing to run | Needs a Node host (Render, Railway, Fly.io…) |
+| How the email is sent | The sender sends a link from their own email (email app, Gmail, or copy the link) | The site sends a designed email with the bouquet image |
+| Scheduled delivery | No | Yes |
+| Where letters are stored | Packed into the link itself, nothing stored | `data/orders.json` |
+
+### GitHub Pages
+
+The `docs/` folder is a ready-to-host static build. In the repo on GitHub, go to **Settings → Pages**. Under "Build and deployment", choose **Deploy from a branch**, branch **main**, folder **/docs**, and save. The site appears at `https://<your-username>.github.io/<repo-name>/` after a minute or two.
+
+After changing anything in `public/` or `lib/bouquets.js`, rebuild it, then commit:
+
+```bash
+npm run build:pages
+```
+
+### Server version
 
 ```bash
 npm install
@@ -44,10 +63,12 @@ server.js            Express server: API, scheduler, letter pages
 lib/bouquets.js      Flower catalog + bouquet illustration generator
 lib/mailer.js        Email template + sending (SMTP or dev outbox)
 lib/store.js         Saves orders to data/orders.json
-public/index.html    The ordering flow
+public/index.html    The ordering flow (shared by both versions)
 public/letter.html   The page the recipient opens
 public/flowers/      Bouquet images (SVG for the site, PNG for email)
 scripts/build-images.js  Regenerates the bouquet images
+scripts/build-pages.js   Builds the GitHub Pages site into docs/
+docs/                Generated GitHub Pages site (don't edit by hand)
 ```
 
 ## Adding or changing flowers

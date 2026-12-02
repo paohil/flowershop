@@ -13,6 +13,7 @@
 }
 
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 html { scroll-behavior: smooth; }
 body {
   margin: 0;
@@ -148,6 +149,8 @@ textarea { resize: vertical; min-height: 180px; font-family: Caveat, cursive; fo
 .done { padding: 20px 16px 80px; }
 .done-card { max-width: 560px; margin: 0 auto; background: var(--card); border-radius: 28px; box-shadow: var(--shadow); padding: 40px 28px; text-align: center; }
 .done .big { font-size: 4rem; animation: float 3s ease-in-out infinite; }
+.share { display: grid; gap: 10px; max-width: 340px; margin: 22px auto 14px; }
+.share .link-btn { justify-self: center; text-decoration: none; }
 .done-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin: 22px 0 14px; }
 @keyframes float { 50% { transform: translateY(-8px) rotate(-4deg); } }
 
