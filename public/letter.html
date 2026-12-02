@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>You've got flowers 💐</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💐</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <style>
+    body { min-height: 100vh; overflow-x: hidden; }
+    .stage { max-width: 640px; margin: 0 auto; padding: 24px 16px 60px; text-align: center; position: relative; z-index: 1; }
+    .stage h1 { font-size: clamp(1.7rem, 5vw, 2.4rem); margin: 10px 0 6px; }
+    .sub { color: var(--muted); margin: 0 0 30px; }
+
+    /* Envelope */
+    .envelope {
+      position: relative; width: min(360px, 88vw); aspect-ratio: 3 / 2; margin: 30px auto 20px;
+      cursor: pointer; border: 0; padding: 0; background: none; perspective: 900px;
+    }
+    .env-body { position: absolute; inset: 0; background: #e9b8c2; border-radius: 10px; box-shadow: 0 18px 40px rgba(140,28,58,.18); }
+    .env-front {
+      position: absolute; inset: 0; border-radius: 10px; z-index: 3;
+      background:
+        linear-gradient(to top right, #f2c9d1 50%, transparent 50.5%) left / 50% 100% no-repeat,
+        linear-gradient(to top left, #f2c9d1 50%, transparent 50.5%) right / 50% 100% no-repeat;
+    }
+    .env-flap {
+      position: absolute; top: 0; left: 0; right: 0; height: 60%; z-index: 4; transform-origin: top;
+      background: linear-gradient(to bottom, #dc9fac, #e5aeba);
+      clip-path: polygon(0 0, 100% 0, 50% 100%); transition: transform .6s ease, z-index 0s .3s;
+    }
+    .seal {
+      position: absolute; left: 50%; top: 52%; translate: -50% -50%; z-index: 5; width: 58px; height: 58px; border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #b02a4d, var(--wine)); color: #fff; display: grid; place-items: center;
+      font-size: 1.5rem; box-shadow: 0 3px 8px rgba(0,0,0,.25); transition: opacity .3s;
+    }
+    .env-card {
+      position: absolute; left: 7%; right: 7%; top: 8%; bottom: 8%; background: var(--paper); border-radius: 6px; z-index: 2;
+      transition: transform .7s ease .35s; display: grid; place-items: center; font-family: Caveat, cursive; font-size: 1.6rem; color: var(--wine);
+    }
+    .envelope.open .env-flap { transform: rotateX(180deg); z-index: 1; }
+    .envelope.open .seal { opacity: 0; }
+    .envelope.open .env-card { transform: translateY(-55%); }
+    .hint { color: var(--muted); font-size: .9rem; animation: pulse 2s ease-in-out infinite; }
+    @keyframes pulse { 50% { opacity: .4; } }
+
+    .reveal { display: none; }
+    .reveal.show { display: block; animation: rise .9s ease both; }
+    @keyframes rise { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }
+    .bouquet { width: min(320px, 78vw); display: block; margin: 0 auto -30px; position: relative; z-index: 2; filter: drop-shadow(0 12px 18px rgba(0,0,0,.12)); }
+    .flower-name { font-style: italic; color: var(--muted); margin: 36px 0 0; font-size: .95rem; }
+    .letter-paper { margin-top: 16px; font-size: 1.7rem; padding: 68px 30px 34px; }
+    .letter-paper .hand { max-height: none; overflow: visible; }
+    .cta { margin-top: 34px; }
+
+    /* falling petals */
+    .petal {
+      position: fixed; top: -30px; width: 14px; height: 18px; border-radius: 80% 0 80% 0; pointer-events: none; z-index: 0;
+      animation: fall linear forwards; opacity: .8;
+    }
+    @keyframes fall { to { transform: translate(var(--dx), 110vh) rotate(var(--rot)); } }
+    @media (prefers-reduced-motion: reduce) { .petal { display: none; } }
+    .missing { padding: 80px 20px; }
+  </style>
+</head>
+<body>
+  <div class="stage" id="stage">
+    <p class="eyebrow" id="occasion">&nbsp;</p>
+    <h1 id="title">You've got flowers 💐</h1>
+    <p class="sub" id="sub">&nbsp;</p>
+
+    <button class="envelope" id="envelope" aria-label="Open the envelope">
+      <div class="env-body"></div>
+      <div class="env-card" aria-hidden="true">♡</div>
+      <div class="env-front"></div>
+      <div class="env-flap"></div>
+      <div class="seal">♥</div>
+    </button>
+    <p class="hint" id="hint">Tap the envelope to open</p>
+
+    <div class="reveal" id="reveal">
+      <img class="bouquet" id="bouquet" alt="">
+      <p class="flower-name" id="flower-name"></p>
+      <div class="paper letter-paper">
+        <p class="greet">Dear <span id="to"></span>,</p>
+        <p class="hand" id="letter"></p>
+        <p class="sign">— <span id="from"></span></p>
+      </div>
+      <div class="cta"><a class="btn btn-ghost" href="/">Send flowers back 💐</a></div>
+    </div>
+  </div>
+
+  <script>
+    const $ = (s) => document.querySelector(s);
+    const id = location.pathname.split('/').filter(Boolean).pop();
+
+    fetch(`/api/letters/${encodeURIComponent(id)}`)
+      .then((r) => { if (!r.ok) throw new Error(); return r.json(); })
+      .then((d) => {
+        document.title = `${d.senderName} sent you flowers 💐`;
+        $('#occasion').textContent = d.occasion;
+        $('#title').textContent = `${d.senderName} sent you flowers`;
+        $('#sub').textContent = `A little something for you, ${d.recipientName}.`;
+        $('#bouquet').src = d.flower.image;
+        $('#bouquet').alt = `${d.flower.name} bouquet`;
+        $('#flower-name').textContent = `${d.flower.name} — ${d.flower.meaning.toLowerCase()}`;
+        $('#to').textContent = d.recipientName;
+        $('#from').textContent = d.senderName;
+        $('#letter').textContent = d.letter;
+      })
+      .catch(() => {
+        $('#stage').innerHTML = '<div class="missing"><h1>Hmm, this bouquet wandered off 🥀</h1><p class="sub">The link may be wrong, or the flowers haven\'t been delivered yet.</p><a class="btn btn-primary" href="/">Send a bouquet</a></div>';
+      });
+
+    $('#envelope').addEventListener('click', () => {
+      const env = $('#envelope');
+      if (env.classList.contains('open')) return;
+      env.classList.add('open');
+      $('#hint').hidden = true;
+      setTimeout(() => {
+        env.hidden = true;
+        $('#reveal').classList.add('show');
+        petals();
+      }, 1300);
+    });
+
+    function petals() {
+      const colors = ['#f4a7b9', '#e8394f', '#fcd5de', '#f06292', '#ffffff'];
+      for (let i = 0; i < 40; i++) {
+        const p = document.createElement('div');
+        p.className = 'petal';
+        p.style.left = Math.random() * 100 + 'vw';
+        p.style.background = colors[i % colors.length];
+        p.style.setProperty('--dx', (Math.random() * 200 - 100) + 'px');
+        p.style.setProperty('--rot', (Math.random() * 720 - 360) + 'deg');
+        p.style.animationDuration = 4 + Math.random() * 4 + 's';
+        p.style.animationDelay = Math.random() * 3 + 's';
+        document.body.appendChild(p);
+        p.addEventListener('animationend', () => p.remove());
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "name": "bloomletter",
+  "version": "1.0.0",
+  "description": "Send flowers and love letters by email",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "build:images": "node scripts/build-images.js"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^5.3.0",
+    "nodemailer": "^10.6.2"
+  }
+}

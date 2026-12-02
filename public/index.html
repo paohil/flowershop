@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bloomletter — Send Flowers & Love Letters</title>
+  <meta name="description" content="Send a beautiful bouquet and a handwritten-style love letter by email. For Valentine's, anniversaries, or just because.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💐</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a href="/" class="logo">💐 Bloomletter</a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">Flowers by email</p>
+      <h1>Send flowers that <em>never wilt.</em></h1>
+      <p class="lede">Pick a bouquet, write a love letter, and we'll deliver it straight to their inbox — for Valentine's, anniversaries, birthdays, or just because.</p>
+      <a href="#builder" class="btn btn-primary">Send a bouquet</a>
+    </section>
+
+    <section id="builder" class="builder">
+      <ol class="stepper" aria-label="Progress">
+        <li data-step="1" class="active"><span>1</span> Occasion</li>
+        <li data-step="2"><span>2</span> Bouquet</li>
+        <li data-step="3"><span>3</span> Letter</li>
+        <li data-step="4"><span>4</span> Send</li>
+      </ol>
+
+      <!-- Step 1 -->
+      <div class="step active" data-step="1">
+        <h2>What's the occasion?</h2>
+        <div class="occasions" id="occasions" role="radiogroup" aria-label="Occasion"></div>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="step" data-step="2">
+        <h2>Choose their bouquet</h2>
+        <div class="flowers" id="flowers" role="radiogroup" aria-label="Bouquet"></div>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="step" data-step="3">
+        <h2>Write your love letter</h2>
+        <div class="letter-layout">
+          <form id="letter-form" class="letter-form" novalidate>
+            <fieldset>
+              <legend>To</legend>
+              <label>Their name<input name="recipientName" autocomplete="off" maxlength="80" placeholder="e.g. Sam" required></label>
+              <label>Their email<input name="recipientEmail" type="email" autocomplete="off" maxlength="200" placeholder="sam@example.com" required></label>
+            </fieldset>
+
+            <label class="letter-label">
+              <span class="row">Your letter <button type="button" id="inspire" class="link-btn">✨ Inspire me</button></span>
+              <textarea name="letter" rows="9" maxlength="3000" placeholder="My love..." required></textarea>
+              <small class="count"><span id="count">0</span>/3000</small>
+            </label>
+
+            <fieldset>
+              <legend>From</legend>
+              <label>Your name<input name="senderName" autocomplete="name" maxlength="80" placeholder="e.g. Alex" required></label>
+              <label>Your email <i>(optional — so they can reply)</i><input name="senderEmail" type="email" autocomplete="email" maxlength="200" placeholder="you@example.com"></label>
+            </fieldset>
+
+            <fieldset class="delivery">
+              <legend>Delivery</legend>
+              <label class="radio"><input type="radio" name="when" value="now" checked> Send right away</label>
+              <label class="radio"><input type="radio" name="when" value="later"> Schedule it</label>
+              <input type="datetime-local" name="sendAt" id="sendAt" hidden>
+            </fieldset>
+          </form>
+
+          <aside class="preview" aria-label="Preview">
+            <p class="preview-tag">Preview</p>
+            <img id="preview-img" alt="">
+            <div class="paper">
+              <p class="greet">Dear <span id="pv-to">…</span>,</p>
+              <p id="pv-letter" class="hand"></p>
+              <p class="sign">— <span id="pv-from">…</span></p>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <!-- Step 4 -->
+      <div class="step" data-step="4">
+        <h2>Ready to send?</h2>
+        <div class="review" id="review"></div>
+      </div>
+
+      <p class="errors" id="errors" role="alert"></p>
+
+      <div class="nav">
+        <button type="button" class="btn btn-ghost" id="back">← Back</button>
+        <button type="button" class="btn btn-primary" id="next">Next →</button>
+      </div>
+    </section>
+
+    <section class="done" id="done" hidden>
+      <div class="done-card">
+        <div class="big">💌</div>
+        <h2 id="done-title">Your bouquet is on its way!</h2>
+        <p id="done-text"></p>
+        <div class="done-actions">
+          <a id="done-letter" class="btn btn-primary" target="_blank">See their bouquet</a>
+          <a id="done-preview" class="btn btn-ghost" target="_blank" hidden>View the email (dev mode)</a>
+        </div>
+        <button type="button" class="link-btn" id="again">Send another bouquet</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">Made with love · Bloomletter</footer>
+  <script src="/app.js"></script>
+</body>
+</html>
