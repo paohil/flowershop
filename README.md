@@ -24,6 +24,8 @@ The recipient gets an email with the bouquet, the letter, and an **"Open your bo
 
 The `docs/` folder is a ready-to-host static build. In the repo on GitHub, go to **Settings → Pages**. Under "Build and deployment", choose **Deploy from a branch**, branch **main**, folder **/docs**, and save. The site appears at `https://<your-username>.github.io/<repo-name>/` after a minute or two.
 
+It's also an **installable app**: visitors can tap **📲 Get the app** (Android/desktop Chrome and Edge) or use Safari's **Share → Add to Home Screen** on iPhone. They get a Bloomletter icon on their home screen, it opens full-screen, and it works offline.
+
 After changing anything in `public/` or `lib/bouquets.js`, rebuild it, then commit:
 
 ```bash

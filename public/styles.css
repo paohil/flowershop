@@ -25,7 +25,21 @@ body {
 h1, h2 { font-family: Fraunces, Georgia, serif; font-weight: 600; line-height: 1.15; }
 img { max-width: 100%; }
 
-.topbar { padding: 18px 24px; max-width: 1100px; margin: 0 auto; }
+.topbar { padding: 18px 24px; max-width: 1100px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.btn-sm { padding: 8px 16px; font-size: .9rem; }
+
+/* iOS install instructions */
+.sheet { position: fixed; inset: 0; z-index: 50; background: rgba(61, 42, 47, .45); display: flex; align-items: flex-end; justify-content: center; padding: 16px; animation: fade .2s ease; }
+.sheet-card { background: var(--card); border-radius: 24px; padding: 26px 24px 22px; max-width: 420px; width: 100%; text-align: center; box-shadow: var(--shadow); }
+.sheet-card img { border-radius: 16px; }
+.sheet-card h2 { font-size: 1.3rem; margin: 10px 0 12px; }
+.sheet-card ol { text-align: left; padding-left: 22px; margin: 0 0 20px; display: grid; gap: 8px; }
+.ios-share { vertical-align: -3px; }
+
+/* Installed app: respect the phone's notch / home bar */
+@media (display-mode: standalone) {
+  body { padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+}
 .logo { font-family: Fraunces, serif; font-size: 1.35rem; font-weight: 600; color: var(--wine); text-decoration: none; }
 
 /* Hero */

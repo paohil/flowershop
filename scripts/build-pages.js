@@ -12,7 +12,7 @@ const out = path.join(root, 'docs');
 fs.rmSync(out, { recursive: true, force: true });
 fs.cpSync(src, out, {
   recursive: true,
-  filter: (p) => !p.endsWith('.png'), // PNGs are only needed for server-sent emails
+  filter: (p) => !(p.includes(`${path.sep}flowers${path.sep}`) && p.endsWith('.png')), // bouquet PNGs are only for server emails
 });
 
 const OCCASIONS = require('../lib/occasions');
